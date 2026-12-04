@@ -30,12 +30,18 @@ jobs:
           flutter pub get
 
       - name: Build Web
-        run: flutter build web --release --base-href "/Wesal/"
+        run: flutter build web --release --base-href "/Try2/"
 
       - name: Upload Pages Artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: build/web
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
       - name: Deploy to GitHub Pages
         uses: actions/deploy-pages@v4
